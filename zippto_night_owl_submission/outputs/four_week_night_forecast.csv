@@ -1,0 +1,5 @@
+forecast_week_number,forecast_night_orders,method
+1,3436,"linear trend on latest 8 observed weeks; directional baseline, not causal"
+2,3384,"linear trend on latest 8 observed weeks; directional baseline, not causal"
+3,3332,"linear trend on latest 8 observed weeks; directional baseline, not causal"
+4,3281,"linear trend on latest 8 observed weeks; directional baseline, not causal"

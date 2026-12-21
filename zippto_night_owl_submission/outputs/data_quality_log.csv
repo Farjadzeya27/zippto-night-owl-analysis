@@ -1,0 +1,9 @@
+issue,observed_count_or_pattern,fix_and_treatment
+Duplicate order IDs,"3,702 extra rows across 3,702 duplicated IDs",Keep one deterministic record per order_id; paired app/legacy records represent same order; timestamp normalized to same instant.
+Exact duplicate rows,"1,133 exact duplicate rows",Removed by order_id deduplication; not separately counted after dedup.
+City aliases/casing,13 raw city labels map to 4 canonical cities,"Trim, lowercase, map Bombay→Mumbai, Bangalore/BLR→Bengaluru, Gurgaon→Gurugram, Hyd→Hyderabad."
+Mixed timezone formats,"102,224 Z-suffixed UTC timestamps; 238,025 naive timestamps",Interpret naive timestamps as IST; convert Z timestamps from UTC to IST before hour/day analysis.
+Test orders,900 after deduplication,Exclude is_test=True from analytical table.
+Cancellations,"8,691 after deduplication",Exclude CANCELLED from revenue/contribution analysis.
+Refund reversals,"10,005 negative-GMV rows",Retain as negative net-revenue reversals; do not charge rider/packaging cost again to reversal row.
+Missing delivered duration,"18,921 raw rows",Expected for non-delivered/refund/cancel records; SLA denominator uses delivered rows only.
